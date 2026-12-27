@@ -1,6 +1,6 @@
-# J&G Mesa de Ayuda TI · Backend · Práctica U3-P2
+# J&G Mesa de Ayuda TI · Backend · Práctica U3-P1
 
-Proyecto base de la práctica U3-P2.
+Proyecto base de la práctica U3-P1.
 
 ## Requisitos
 
@@ -9,8 +9,8 @@ Proyecto base de la práctica U3-P2.
 ## Instalación
 
 ```bash
-git clone <url-del-repositorio> ict_helpdesk_backend_u3p2
-cd ict_helpdesk_backend_u3p2
+git clone <url-del-repositorio> ict_helpdesk_backend_u2p1
+cd ict_helpdesk_backend_u2p1
 cp .env.example .env
 ```
 
