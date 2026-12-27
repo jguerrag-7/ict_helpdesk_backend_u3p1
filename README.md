@@ -9,8 +9,8 @@ Proyecto base de la práctica U3-P1.
 ## Instalación
 
 ```bash
-git clone <url-del-repositorio> ict_helpdesk_backend_u2p1
-cd ict_helpdesk_backend_u2p1
+git clone <url-del-repositorio> ict_helpdesk_backend_u3p1
+cd ict_helpdesk_backend_u3p1
 cp .env.example .env
 ```
 
