@@ -8,13 +8,15 @@ Proyecto base de la práctica U3-P1.
 
 ## Instalación
 
+Descomprimir `inicio-U3P1.zip` y abrir una terminal en la carpeta `servidor`:
+
 ```bash
-git clone <url-del-repositorio> ict_helpdesk_backend_u3p1
-cd ict_helpdesk_backend_u3p1
 cp .env.example .env
 ```
 
 Completar en `.env`: `POSTGRES_PASSWORD`, `SUPERVISOR_EMAIL`, `SUPERVISOR_PASSWORD`.
+
+Las contraseñas de las cuentas deben tener al menos 10 caracteres y no ser comunes ni solo números.
 
 ```bash
 docker compose up --build -d
@@ -24,7 +26,21 @@ Si el puerto 5432 u 8000 está ocupado, cambiar `POSTGRES_PORT` o `API_PORT` en 
 
 ## GitHub Codespaces
 
-Si la computadora no puede ejecutar Docker Desktop: en GitHub, **Code → Codespaces → Create codespace on main**, y seguir allí los pasos de instalación desde `cp .env.example .env`.
+Si la computadora no puede ejecutar Docker Desktop:
+
+1. Descomprimir `inicio-U3P1.zip`.
+2. Crear en GitHub un repositorio propio, privado y vacío.
+3. Subir el contenido descomprimido, no el archivo ZIP. En una terminal, dentro de la carpeta que contiene `servidor` y `cliente`:
+
+```bash
+git init -b main
+git add .
+git commit -m "Proyecto base U3-P1"
+git remote add origin <url-del-repositorio-propio>
+git push -u origin main
+```
+
+4. En ese repositorio, **Code → Codespaces → Create codespace on main**. Abrir una terminal en `servidor` y seguir los pasos de instalación desde `cp .env.example .env`.
 
 ## Entorno virtual
 
@@ -169,6 +185,21 @@ Solo para el rol Supervisor. Las dos fechas son opcionales.
 | Media | 24 horas |
 | Alta | 8 horas |
 | Crítica | 4 horas |
+
+## Colección de peticiones
+
+El archivo `postman/inicio-U3P1.postman_collection.json` sirve para comprobar los indicadores.
+
+1. En Postman, **Import** y elegir el archivo.
+2. En la pestaña **Variables** de la colección, completar `supervisor_email` y `supervisor_password` con los valores de `.env`. Si se cambió `API_PORT`, cambiar también el puerto en `url`.
+3. Generar los [tickets de la práctica](#tickets-de-la-práctica).
+4. Enviar «Iniciar sesión: supervisor», que guarda el token, y después las peticiones de la carpeta «Indicadores».
+
+En Thunder Client, importar el mismo archivo desde el menú de **Collections** y crear en **Env** un entorno activo con las variables `url`, `supervisor_email`, `supervisor_password` y `token`. El plan gratis no ejecuta scripts: después de iniciar sesión, copiar `access` de la respuesta en `token`.
+
+El token vence a los 15 minutos: volver a iniciar sesión.
+
+Antes de entregar la colección, borrar las contraseñas y los tokens de sus variables.
 
 ## Migraciones
 

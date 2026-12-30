@@ -1,0 +1,237 @@
+{
+  "info": {
+    "_postman_id": "1224b510-95e5-5318-a006-3525636f5f31",
+    "name": "SoporteTI · U3-P1",
+    "description": "Peticiones para comprobar los indicadores. Antes, generar los tickets con el código que asigna el docente.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Estado",
+      "item": [
+        {
+          "name": "Estado del servidor",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/api/health/",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "health",
+                ""
+              ]
+            },
+            "description": "Responde 200. No requiere sesión.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Sesión",
+      "item": [
+        {
+          "name": "Iniciar sesión: supervisor",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/auth/login/",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login",
+                ""
+              ]
+            },
+            "description": "Responde 200 con los tokens `access` y `refresh`.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{supervisor_email}}\",\n  \"password\": \"{{supervisor_password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  pm.collectionVariables.set(\"token\", pm.response.json().access);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Indicadores",
+      "item": [
+        {
+          "name": "Indicadores del período",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/api/indicators/?date_from=2026-10-01&date_to=2026-11-30",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "indicators",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "date_from",
+                  "value": "2026-10-01"
+                },
+                {
+                  "key": "date_to",
+                  "value": "2026-11-30"
+                }
+              ]
+            },
+            "description": "Responde 200, con `total` en 60.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Período sin tickets resueltos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/api/indicators/?date_from=2026-11-25&date_to=2026-11-30",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "indicators",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "date_from",
+                  "value": "2026-11-25"
+                },
+                {
+                  "key": "date_to",
+                  "value": "2026-11-30"
+                }
+              ]
+            },
+            "description": "Responde 200, con `resolved` en 0 y el promedio y el porcentaje en `null`.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Fechas invertidas (rechazada)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/api/indicators/?date_from=2026-11-30&date_to=2026-10-01",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "indicators",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "date_from",
+                  "value": "2026-11-30"
+                },
+                {
+                  "key": "date_to",
+                  "value": "2026-10-01"
+                }
+              ]
+            },
+            "description": "Responde 400: la fecha inicial es mayor que la final.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "url",
+      "value": "http://localhost:8000"
+    },
+    {
+      "key": "supervisor_email",
+      "value": ""
+    },
+    {
+      "key": "supervisor_password",
+      "value": ""
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ]
+}
